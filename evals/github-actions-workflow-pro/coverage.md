@@ -124,6 +124,7 @@ Before that change it was labeled program and returned null, which stopped `make
 | Line                                                   | Proof                                        | Assertions                                                           |
 | ------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------- |
 | Scanners run or named absent                           | agent                                        | e3#6 e6#4 (Tools line, ran/absent; on build evals mech is the proof) |
+| Absent tool prints an install hint for the user's OS   | script (`scan.sh`, `validate.sh`)            | not asserted; needs a sandbox with no scanners and no Homebrew       |
 | Every job has `permissions:`; `permissions: {}` at top | scanner + agent                              | mech; e0#2 e5#1                                                      |
 | Every third-party `uses:` SHA-pinned                   | scanner                                      | mech                                                                 |
 | Placeholders listed                                    | program (`## Placeholders`) e7#8; agent e2#7 | e2#7 e7#8                                                            |
