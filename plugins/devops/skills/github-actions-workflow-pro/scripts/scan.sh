@@ -19,11 +19,12 @@
 # `gh auth token`. If gh is not authenticated the tool still runs, and zizmor prints
 # its own "offline mode" warning; pinact will fail on API calls and say so.
 #
-# Exit codes: the tool's own. 2 = bad arguments, 5 = tool not installed.
+# Exit codes: the tool's own. 2 = bad arguments, 5 = tool not installed (the message names the
+# brew formula where Homebrew exists, otherwise references/install-tools.md).
 set -euo pipefail
 set +x  # never trace inside this script, even if the caller exported SHELLOPTS
 
-usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; }
 
 tool="${1:-}"
 case "$tool" in
@@ -31,8 +32,19 @@ case "$tool" in
 esac
 shift
 
+# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the per-OS table.
+install_hint() {
+  local formula="$1"
+  [ "$formula" = gasa ] && formula="bretfisher/tap/gasa"
+  if command -v brew >/dev/null 2>&1; then
+    echo "brew install $formula"
+  else
+    echo "install commands for this OS: references/install-tools.md"
+  fi
+}
+
 if ! command -v "$tool" >/dev/null 2>&1; then
-  echo "scan.sh: $tool is not installed (brew install $tool)" >&2
+  echo "scan.sh: $tool is not installed ($(install_hint "$tool"))" >&2
   exit 5
 fi
 

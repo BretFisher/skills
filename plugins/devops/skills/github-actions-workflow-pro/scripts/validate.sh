@@ -13,8 +13,8 @@
 #
 # Output: each tool's findings under a "== <tool>" header and a per-tool "clean" or "findings" line,
 # then one summary line: "validate: clean" or "validate: N tool(s) reported findings".
-# A tool that is not installed prints "<tool>: absent (brew install <tool>)" and does not fail the run;
-# the caller reports it by name.
+# A tool that is not installed prints "<tool>: absent (<hint>)" and does not fail the run; the hint is
+# the brew formula where Homebrew exists, otherwise references/install-tools.md. The caller reports it by name.
 #
 # Exit codes: 0 clean, 1 at least one tool reported findings, 2 bad arguments.
 set -euo pipefail
@@ -25,7 +25,7 @@ scan="$here/scan.sh"
 root="."
 files=()
 
-usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -40,11 +40,22 @@ done
 fail=0
 absent=()
 
+# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the per-OS table.
+install_hint() {
+  local formula="$1"
+  [ "$formula" = gasa ] && formula="bretfisher/tap/gasa"
+  if command -v brew >/dev/null 2>&1; then
+    echo "brew install $formula"
+  else
+    echo "install commands for this OS: references/install-tools.md"
+  fi
+}
+
 run_tool() {
   # run_tool <tool-name> <command...>; the tool's own exit code decides clean vs findings
   local name="$1"; shift
   if ! command -v "$name" >/dev/null 2>&1; then
-    echo "$name: absent (brew install $name)"
+    echo "$name: absent ($(install_hint "$name"))"
     absent+=("$name")
     return 0
   fi
