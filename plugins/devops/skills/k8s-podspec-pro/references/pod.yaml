@@ -14,7 +14,7 @@ spec:
     - name: my-container-name
       # never use reusable tags like latest or stable
       image: my-image:tag
-      # hardcode the listening port if Dockerfile isn't set with EXPOSE
+      # document the app's listening port here. Kubernetes never reads the Dockerfile's EXPOSE
       ports:
         - containerPort: 8080
           protocol: TCP

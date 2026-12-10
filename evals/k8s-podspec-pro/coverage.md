@@ -92,7 +92,9 @@ e0#15 and e0#16 were added on 2026-12-10, after iteration 2, so the table above 
 has no Sonnet 5.5 result for them. They came from a workshop dry run in which the skill's Deployment comments called a
 semver tag immutable and tied `containerPort` to a missing Dockerfile `EXPOSE`. Kubernetes never reads
 `EXPOSE`, and only a digest is immutable. The SKILL.md table, why.md, and the `image-tag` message of
-`hardening-check.py` were corrected in the same change.
+`hardening-check.py` were corrected in the same change. The port comment in the skill's pod.yaml was
+corrected later the same day, before the podspec repo, so `make podspec-check` reports that one line until
+the podspec repo has the same comment.
 
 Haiku 5.5 (iteration 3-haiku55, `claude-haiku-5-5`, the first run of the corrected skill), per eval, with /
 without: e0 16/16 vs 10/16, e1 14/15 vs 10/15, e2 12/12 vs 6/12, e3 9/9 vs 5/9, e4 9/9 vs 5/9. Without the
