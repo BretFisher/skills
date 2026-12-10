@@ -9,12 +9,13 @@ Agents that edit this repo follow [AGENTS.md](../AGENTS.md).
 Each skill has evals that measure how much the skill helps: the same prompt runs with the skill and without it, and a grader checks the result.
 Read these guides in this order:
 
-| Guide                                      | What it tells you                                                                                    | Read it when                                        |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| [eval-design.md](eval-design.md)           | Goals, history, design decisions with their reasons, the file layout of a run, and the known gaps    | You want to know why the evals work the way they do |
-| [eval-walkthrough.md](eval-walkthrough.md) | One eval from the prompt to a score: which steps a program does and which steps a model does         | You run or grade evals for the first time           |
-| [eval-opencode.md](eval-opencode.md)       | The repo-owned CLI runner: commands, the OpenCode and Claude Code adapters, isolation, and reporting | You run `make eval-run` or compare harnesses        |
-| [lessons-learned.md](lessons-learned.md)   | What made the skills and the evals cheaper, faster, and easier to prove, with the measurements       | You write a new skill or a new eval                 |
+| Guide                                      | What it tells you                                                                                             | Read it when                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [eval-design.md](eval-design.md)           | Goals, history, design decisions with their reasons, the file layout of a run, and the known gaps             | You want to know why the evals work the way they do      |
+| [eval-walkthrough.md](eval-walkthrough.md) | One eval from the prompt to a score: which steps a program does and which steps a model does                  | You run or grade evals for the first time                |
+| [eval-opencode.md](eval-opencode.md)       | The repo-owned CLI runner: commands, the OpenCode and Claude Code adapters, isolation, and reporting          | You run `make eval-run` or compare harnesses             |
+| [lessons-learned.md](lessons-learned.md)   | What made the skills and the evals cheaper, faster, and easier to prove, with the measurements                | You write a new skill or a new eval                      |
+| [eval-research.md](eval-research.md)       | What two articles and four eval tools teach about evals, how this repo compares, and the improvements to make | You plan a change to the eval system, or you teach evals |
 
 The eval definitions and the harness code are in [`evals/`](../evals/).
 
