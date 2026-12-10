@@ -15,8 +15,8 @@ proves it and leaves the rest to the model), **model** (judgment only).
 | Working style 2 (facts from the repo)                              | e0#5 (Dockerfile UID), e1#3 e4#4       | `EXPOSE` without a port in the prompt             |
 | Working style 3 (decisions → TODO placeholders)                    | e0#11                                  | the bundled question when the user is present     |
 | Working style 4 (edit makes the template meet the recommendations) | e4                                     | —                                                 |
-| Recommendation: image tag                                          | e0#1 e1#2 e2#2 e3#1 e4#1               | digest pins                                       |
-| Recommendation: containerPort; no port on batch                    | e0#3 e2#5                              | —                                                 |
+| Recommendation: image tag; only a digest is called immutable       | e0#1 e0#15 e1#2 e2#2 e3#1 e4#1         | digest pins                                       |
+| Recommendation: containerPort, not tied to `EXPOSE`; none on batch | e0#3 e0#16 e2#5                        | —                                                 |
 | Recommendation: readinessProbe; none on batch                      | e0#2 e1#3 e2#5 e3#5 e4#4               | `exec` probe for a portless long-running app      |
 | Recommendation: livenessProbe never checks a dependency            | e1#12                                  | —                                                 |
 | Recommendation: resources and the QoS class                        | e0#7 e0#13 e1#4 e1#13 e2#8 e3#8 e4#7   | Guaranteed on request                             |
@@ -40,12 +40,12 @@ Output of `checks.py --kinds`; regenerate when `evals.json` or `checks.py` chang
 
 | Eval    | Assertions | program | split | model | split indices | model indices |
 | ------- | ---------- | ------- | ----- | ----- | ------------- | ------------- |
-| e0      | 14         | 14      | 0     | 0     | —             | —             |
+| e0      | 16         | 16      | 0     | 0     | —             | —             |
 | e1      | 15         | 14      | 0     | 1     | —             | #15           |
 | e2      | 12         | 12      | 0     | 0     | —             | —             |
 | e3      | 9          | 8       | 1     | 0     | #3            | —             |
 | e4      | 9          | 8       | 1     | 0     | #3            | —             |
-| **all** | **59**     | **56**  | **2** | **1** |               |               |
+| **all** | **61**     | **58**  | **2** | **1** |               |               |
 
 ## History
 
@@ -81,5 +81,11 @@ evidence reader crashed on a `permission_denied` record whose `message` is a str
 `evals/harness/evidence.py`, with a test), so e0 with-skill was never collected. Graded from its kept
 workspace, that run scored 14/14; the other nine matched iteration 2 within one assertion. Before
 iteration 2, SKILL.md step 1 also started to send Job, CronJob, and DaemonSet work to workload-kinds.md.
+
+e0#15 and e0#16 were added on 2026-12-10, after iteration 2, so the table above counts 59 assertions and
+has no result for them. They came from a workshop dry run in which the skill's Deployment comments called a
+semver tag immutable and tied `containerPort` to a missing Dockerfile `EXPOSE`. Kubernetes never reads
+`EXPOSE`, and only a digest is immutable. The SKILL.md table, why.md, and the `image-tag` message of
+`hardening-check.py` were corrected in the same change; the next full run gives the first scores.
 
 Next: Opus 5.5 (`claude-opus-5-5`, medium) and Haiku 5.5 (`claude-haiku-5-5`, high) full suites.

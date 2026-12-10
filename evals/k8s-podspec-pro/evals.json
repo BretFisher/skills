@@ -22,7 +22,9 @@
         "A `TODO` comment is on or within two lines of a `memory:` line, marking the resource numbers as placeholders.",
         "The lines that set `allowPrivilegeEscalation`, `runAsNonRoot`, `hostUsers`, `automountServiceAccountToken`, `enableServiceLinks`, and `terminationGracePeriodSeconds` each carry a `#` comment on the same line or the line above.",
         "The answer and the YAML do not call this pod's QoS class `Guaranteed` unless they also name `Burstable`.",
-        "The answer contains the headings `## Defaults applied`, `## Questions`, and `## Placeholders`, in that order."
+        "The answer contains the headings `## Defaults applied`, `## Questions`, and `## Placeholders`, in that order.",
+        "No line of the YAML or the answer calls a tag immutable: a line with the word `immutable` also names a digest or `sha256`, or says a tag is not immutable.",
+        "No line of the YAML or the answer says the `containerPort` is written in case, if, or when the image has no `EXPOSE`."
       ]
     },
     {

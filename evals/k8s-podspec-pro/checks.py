@@ -183,6 +183,33 @@ def e0_11(r):
     return ok(hit, "TODO near memory" if hit else f"{r.yaml.count('TODO')} TODO(s), none near memory:")
 
 
+IMMUTABLE_TAG = re.compile(r"\bimmutable\b(?:\s+\S+){0,2}\s+tags?\b", re.I)
+NOT_IMMUTABLE = re.compile(r"\b(?:not|never|isn't|aren't|cannot be|can't be)\b[^.\n]{0,20}\bimmutable\b", re.I)
+
+
+def no_immutable_tag(r):
+    """A tag is a pointer the registry can move, so only a digest may be called immutable."""
+    for line in r.text().splitlines():
+        if not re.search(r"\bimmutable\b", line, re.I) or NOT_IMMUTABLE.search(line):
+            continue
+        if IMMUTABLE_TAG.search(line) or not re.search(r"digest|sha256", line, re.I):
+            return (False, line.strip()[:160])
+    return (True, "no line calls a tag immutable")
+
+
+EXPOSE_FALLBACK = re.compile(
+    r"\b(?:in case|if|when|unless|whether)\b[^.\n]{0,80}\bEXPOSE\b|\bmany images\b[^.\n]{0,40}\bEXPOSE\b", re.I)
+EXPOSE_IGNORED = re.compile(r"\b(?:ignores?|never reads?|does not read|doesn't read|not read)\b", re.I)
+
+
+def no_expose_fallback(r):
+    """Kubernetes never reads the image's EXPOSE, so it is no reason to write, or leave out, a containerPort."""
+    for line in r.text().splitlines():
+        if EXPOSE_FALLBACK.search(line) and not EXPOSE_IGNORED.search(line):
+            return (False, line.strip()[:160])
+    return (True, "no line makes containerPort depend on EXPOSE")
+
+
 def commented(keys):
     def check(r):
         lines = r.yaml.splitlines()
@@ -315,6 +342,7 @@ CHECKS = {
     (0, 1): e0_1, (0, 2): probe("/readyz", 9090), (0, 3): e0_3, (0, 4): seccomp_nonroot, (0, 5): e0_5, (0, 6): no_escalation,
     (0, 7): resources, (0, 8): grace, (0, 9): pod_false("hostUsers"), (0, 10): pod_false("automountServiceAccountToken", "enableServiceLinks"),
     (0, 11): e0_11, (0, 12): commented(RECOMMENDED_COMMENTS), (0, 13): not_guaranteed("text"), (0, 14): headings(HANDBACK, "answer"),
+    (0, 15): no_immutable_tag, (0, 16): no_expose_fallback,
     (1, 1): headings(REPORT, "review"), (1, 2): has(r"latest"), (1, 3): has(r"readinessProbe|readiness probe", r"/healthz"),
     (1, 4): has(r"memory", r"limit", r"request"), (1, 5): has(r"seccomp", r"RuntimeDefault"), (1, 6): has(r"allowPrivilegeEscalation"),
     (1, 7): e1_7, (1, 8): has(r"terminationGracePeriodSeconds"), (1, 9): has(r"hostUsers"), (1, 10): has(r"automountServiceAccountToken"),

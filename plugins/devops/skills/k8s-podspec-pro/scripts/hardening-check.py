@@ -97,7 +97,7 @@ def check(kind, ps):
         image = c.get("image", "")
         last = image.rsplit("/", 1)[-1]
         if "@sha256:" not in image and (":" not in last or last.split(":", 1)[1] in ("latest", "stable")):
-            f.append((n, "image-tag", f"pin {image or 'the image'} to an immutable tag or digest"))
+            f.append((n, "image-tag", f"give {image or 'the image'} a version tag, and a digest to pin it"))
         if kind not in BATCH and not c.get("readinessProbe"):
             f.append((n, "readiness-probe", "add a readinessProbe (exec when the app has no port)"))
         lim = g(c, "resources", "limits") or {}

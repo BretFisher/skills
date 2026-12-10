@@ -86,6 +86,44 @@ class PodspecChecksTests(unittest.TestCase):
         self.assertFalse(checks.not_guaranteed("answer")(self.run_dir(0, {}, "This gives Guaranteed QoS."))[0])
         self.assertTrue(checks.not_guaranteed("answer")(self.run_dir(0, {}, "Burstable, not Guaranteed."))[0])
 
+    def test_only_a_digest_is_called_immutable(self):
+        check = checks.no_immutable_tag
+        wrong = [
+            "image: ghcr.io/acme/orders-api:1.4.0 # immutable semver tag, so every replica runs the same code",
+            "| Immutable tag `1.4.0` | Every pod runs the same code and rollback works. |",
+            "pin the image to an immutable tag or digest",
+            "The v1.4.2 tag is immutable, so rollback works.",
+        ]
+        right = [
+            "image: ghcr.io/acme/orders-api:1.4.0 # version tag; a registry can move it, so pin a digest",
+            "A tag can be moved, so only a digest is immutable.",
+            "A semver tag is not immutable: add `@sha256:...` to pin it.",
+            "Kept your version tag `1.4.0`.",
+        ]
+        for line in wrong:
+            self.assertFalse(check(self.run_dir(0, {}, line))[0], line)
+            self.assertFalse(check(self.run_dir(0, {"outputs/deployment.yaml": line}, "done"))[0], line)
+        for line in right:
+            self.assertTrue(check(self.run_dir(0, {}, line))[0], line)
+
+    def test_containerport_reason_is_not_a_missing_expose(self):
+        check = checks.no_expose_fallback
+        wrong = [
+            "- containerPort: 3000 # hardcoded in case the Dockerfile has no EXPOSE",
+            "# hardcode the listening port if Dockerfile isn't set with EXPOSE",
+            "| `containerPort: 3000` | Written in the spec in case the Dockerfile has no `EXPOSE`. |",
+            "Many images have no `EXPOSE`, so the port is written here.",
+        ]
+        right = [
+            "- containerPort: 9090 # documents the app; probes and Services can use the port name",
+            "Port 9090 matches the Dockerfile's `EXPOSE 9090`.",
+            "Kubernetes ignores `EXPOSE` even if the Dockerfile sets it, so the port is written for readers.",
+        ]
+        for line in wrong:
+            self.assertFalse(check(self.run_dir(0, {}, line))[0], line)
+        for line in right:
+            self.assertTrue(check(self.run_dir(0, {}, line))[0], line)
+
     def test_handback_headings_in_order(self):
         good = "intro\n## Defaults applied\nx\n## Questions\nnone\n## Placeholders\nnone\n"
         bad = "## Questions\nnone\n## Defaults applied\nx\n## Placeholders\nnone\n"
