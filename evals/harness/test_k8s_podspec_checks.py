@@ -93,12 +93,16 @@ class PodspecChecksTests(unittest.TestCase):
             "| Immutable tag `1.4.0` | Every pod runs the same code and rollback works. |",
             "pin the image to an immutable tag or digest",
             "The v1.4.2 tag is immutable, so rollback works.",
+            "# not latest; immutable semver tag",
+            "The v1.4.2 tag is immutable; a digest is optional.",
         ]
         right = [
             "image: ghcr.io/acme/orders-api:1.4.0 # version tag; a registry can move it, so pin a digest",
             "A tag can be moved, so only a digest is immutable.",
             "A semver tag is not immutable: add `@sha256:...` to pin it.",
             "Kept your version tag `1.4.0`.",
+            "Use an immutable digest, not tags.",
+            "# a version tag, never latest or stable; add @sha256:<digest> to make it immutable",
         ]
         for line in wrong:
             self.assertFalse(check(self.run_dir(0, {}, line))[0], line)
@@ -118,6 +122,8 @@ class PodspecChecksTests(unittest.TestCase):
             "- containerPort: 9090 # documents the app; probes and Services can use the port name",
             "Port 9090 matches the Dockerfile's `EXPOSE 9090`.",
             "Kubernetes ignores `EXPOSE` even if the Dockerfile sets it, so the port is written for readers.",
+            "containerPort documents the listener whether or not the Dockerfile has EXPOSE.",
+            "containerPort is not a fallback when the image has no EXPOSE.",
         ]
         for line in wrong:
             self.assertFalse(check(self.run_dir(0, {}, line))[0], line)

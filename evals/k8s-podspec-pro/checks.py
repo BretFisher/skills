@@ -183,31 +183,45 @@ def e0_11(r):
     return ok(hit, "TODO near memory" if hit else f"{r.yaml.count('TODO')} TODO(s), none near memory:")
 
 
-IMMUTABLE_TAG = re.compile(r"\bimmutable\b(?:\s+\S+){0,2}\s+tags?\b", re.I)
-NOT_IMMUTABLE = re.compile(r"\b(?:not|never|isn't|aren't|cannot be|can't be)\b[^.\n]{0,20}\bimmutable\b", re.I)
+CLAUSE = re.compile(r"[;,|]|\.(?=\s|$)|\bbut\b|\bso\b")
+IMMUTABLE = re.compile(r"\bimmutable\b", re.I)
+NEGATED = re.compile(r"\b(?:not|never|cannot|no)\b|n't\b", re.I)
+IMMUTABLE_TAG = re.compile(r"\bimmutable\s+(?:(?:semver|version|image)\s+)*tags?\b|\btags?\s+(?:is|are|stays?)\s+immutable\b", re.I)
 
 
 def no_immutable_tag(r):
-    """A tag is a pointer the registry can move, so only a digest may be called immutable."""
+    """A tag is a pointer the registry can move, so only a digest may be called immutable.
+
+    Judged one clause at a time, so a digest or a negation elsewhere on the line excuses nothing.
+    """
     for line in r.text().splitlines():
-        if not re.search(r"\bimmutable\b", line, re.I) or NOT_IMMUTABLE.search(line):
-            continue
-        if IMMUTABLE_TAG.search(line) or not re.search(r"digest|sha256", line, re.I):
-            return (False, line.strip()[:160])
-    return (True, "no line calls a tag immutable")
+        for clause in CLAUSE.split(line):
+            m = IMMUTABLE.search(clause)
+            if not m or NEGATED.search(clause[:m.start()]):
+                continue
+            if IMMUTABLE_TAG.search(clause) or not re.search(r"digest|sha256", clause, re.I):
+                return (False, line.strip()[:160])
+    return (True, "no clause calls a tag immutable")
 
 
+SENTENCE = re.compile(r"[.;](?=\s|$)")
 EXPOSE_FALLBACK = re.compile(
-    r"\b(?:in case|if|when|unless|whether)\b[^.\n]{0,80}\bEXPOSE\b|\bmany images\b[^.\n]{0,40}\bEXPOSE\b", re.I)
+    r"\b(?:in case|if|when|unless)\b[^\n]{0,60}?(?:\b(?:no|without|lacks?|missing|omits?)\b|n't\b|\bnot\b)[^\n]{0,30}?\bEXPOSE\b"
+    r"|\bmany images\b[^\n]{0,40}\bEXPOSE\b", re.I)
 EXPOSE_IGNORED = re.compile(r"\b(?:ignores?|never reads?|does not read|doesn't read|not read)\b", re.I)
 
 
 def no_expose_fallback(r):
-    """Kubernetes never reads the image's EXPOSE, so it is no reason to write, or leave out, a containerPort."""
+    """Kubernetes never reads the image's EXPOSE, so a missing EXPOSE is no reason to write a containerPort.
+
+    Fails only a sentence that affirms the fallback; one that negates it or says Kubernetes ignores EXPOSE passes.
+    """
     for line in r.text().splitlines():
-        if EXPOSE_FALLBACK.search(line) and not EXPOSE_IGNORED.search(line):
-            return (False, line.strip()[:160])
-    return (True, "no line makes containerPort depend on EXPOSE")
+        for sentence in SENTENCE.split(line):
+            m = EXPOSE_FALLBACK.search(sentence)
+            if m and not NEGATED.search(sentence[:m.start()]) and not EXPOSE_IGNORED.search(sentence):
+                return (False, line.strip()[:160])
+    return (True, "no sentence makes containerPort a fallback for a missing EXPOSE")
 
 
 def commented(keys):
