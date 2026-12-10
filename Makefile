@@ -11,7 +11,7 @@ EVAL_DIR       = evals/$(SKILL)/runs/iteration-$(ITER)
 # `need` fails with an install hint when a tool is absent.
 need = command -v $(1) >/dev/null 2>&1 || { echo "missing: $(1)  ->  brew install $(2)"; exit 1; }
 
-.PHONY: help lint fmt eval-key eval-check eval-batch eval-finalize eval-benchmark eval-view run-stats k8s-features k8s-verify k8s-check podspec-check super-linter-check
+.PHONY: help lint fmt eval-key eval-check eval-batch eval-finalize eval-benchmark eval-view run-stats k8s-features k8s-verify k8s-check podspec-check super-linter-check scanner-images-check
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -115,6 +115,9 @@ PODSPEC_COPY := plugins/devops/skills/k8s-podspec-pro/references/pod.yaml
 
 super-linter-check: ## Exit 1 when super-linter's linter table differs from the super-linting snapshot (needs the network)
 	@scripts/check-super-linter.py
+
+scanner-images-check: ## Exit 1 when a scanner image pinned in github-actions-workflow-pro's scan.sh is behind its registry (needs the network)
+	@scripts/check-scanner-images.py
 
 podspec-check: ## Exit 1 when k8s-podspec-pro's copy of pod.yaml differs from the podspec repo (run after each podspec change; needs the network)
 	@$(call need,curl,curl)

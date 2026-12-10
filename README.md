@@ -200,6 +200,7 @@ Details: [`evals/gha-audit/coverage.md`](evals/gha-audit/coverage.md).
 | `make k8s-check`                             | Exit 1 when a Kubernetes release newer than the skill exists                                                                                    |
 | `make podspec-check`                         | Exit 1 when k8s-podspec-pro's copy of `pod.yaml` differs from the podspec repo                                                                  |
 | `make super-linter-check`                    | Exit 1 when super-linter's linter table differs from the super-linting skill's snapshot                                                         |
+| `make scanner-images-check`                  | Exit 1 when a scanner image pinned in github-actions-workflow-pro's `scan.sh` is behind its registry                                            |
 | `make run-stats [RUNS=3] [REPO=…]`           | Rank a repo's workflows and jobs by duration over recent runs                                                                                   |
 | `make eval-pull REMOTE_HOST=… REMOTE_REPO=…` | Copy eval runs from another clone over SSH, verify each file, delete the remote copy ([docs](docs/eval-design.md#copy-runs-from-another-clone)) |
 | `make eval-secrets`                          | Scan every eval run for secrets, including the nested git repos; read-only                                                                      |

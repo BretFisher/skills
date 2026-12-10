@@ -2,6 +2,8 @@
 
 Read this when a tool is absent, the user chose to install it, and the machine has no Homebrew: Linux without `brew`, Windows, or WSL. Where `brew` exists, `scripts/scan.sh` and `scripts/validate.sh` already print the `brew install` command, and that is the whole answer.
 
+When Docker is running, offer the image first, because it installs nothing: `scripts/scan.sh --container <tool> ...` and `scripts/validate.sh --container <file>...` run `actionlint`, `zizmor`, `poutine`, and `gasa` from their official images. `pinact`, `shellcheck` on its own, and `gh` have no image here, so they use the table.
+
 Find the system first, because the command depends on it: `uname -s` prints `Darwin` on macOS, `Linux` on Linux and inside WSL (there `uname -r` contains `microsoft`), and `MINGW` or `MSYS` in Git Bash on Windows. Offer the command from the matching column and wait, because installing software on the user's machine is their decision. A column with several commands lists them in the order to offer.
 
 | Tool         | macOS                              | Linux                                                                                                                   | Windows (PowerShell)                                                                                            | Upstream install page                                            |
