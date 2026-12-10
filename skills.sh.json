@@ -11,6 +11,7 @@
         "github-actions-workflow-pro",
         "k8s-catch-up",
         "k8s-podspec-pro",
+        "post-incident-review",
         "super-linting"
       ]
     },

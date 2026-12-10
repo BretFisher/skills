@@ -14,6 +14,7 @@ The repository also has the `bretfisher-utils` plugin.
 | [`github-actions-workflow-pro`](skills/github-actions-workflow-pro/SKILL.md) | Create, harden, and speed up GitHub Actions workflows       |
 | [`k8s-catch-up`](skills/k8s-catch-up/SKILL.md)                               | Kubernetes v1.35 to v1.37 features newer than training data |
 | [`k8s-podspec-pro`](skills/k8s-podspec-pro/SKILL.md)                         | Hardened pod spec recommendations for Kubernetes workloads  |
+| [`post-incident-review`](skills/post-incident-review/SKILL.md)               | Draft a blameless, sourced post-incident review             |
 | [`super-linting`](skills/super-linting/SKILL.md)                             | Pick linters per file type and wire up make lint            |
 
 ## Install

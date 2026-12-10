@@ -19,6 +19,7 @@
         "./skills/github-actions-workflow-pro",
         "./skills/k8s-catch-up",
         "./skills/k8s-podspec-pro",
+        "./skills/post-incident-review",
         "./skills/super-linting"
       ],
       "description": "Opinionated DevOps and platform engineering skills from a Docker Captain: Dockerfiles and Compose, GitHub Actions workflows and audits, production Kubernetes pod specs, recent Kubernetes features, and local linting setup. Tested with evals.",
