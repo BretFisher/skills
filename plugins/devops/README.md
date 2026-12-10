@@ -3,7 +3,7 @@
 Opinionated DevOps and platform engineering skills from Bret Fisher, a Cloud Native Ambassador and Docker Captain. They help an agent write and review Dockerfiles and Compose files, GitHub Actions workflows, and Kubernetes pod specs, learn Kubernetes features newer than its training data, and set up local linting. Each skill is tested with evals that compare the agent with and without the skill.
 
 This folder is the `bretfisher-devops` plugin from the [bretfisher/skills](https://github.com/BretFisher/skills) marketplace.
-The repository also has the `bretfisher-utils` plugin.
+The repository also has the `bretfisher-agent-dev` and `bretfisher-utils` plugins.
 
 ## Skills
 

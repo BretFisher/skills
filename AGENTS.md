@@ -6,15 +6,15 @@ Read this before creating, editing, or evaluating a skill.
 ## Layout
 
 ```text
-plugins/<group>/              # one plugin per group: devops (bretfisher-devops) and utils (bretfisher-utils, everything else)
+plugins/<group>/              # one plugin per group: devops (bretfisher-devops), agent-dev (bretfisher-agent-dev), and utils (bretfisher-utils, everything else)
   plugin.json                 #   Agent Plugins 1.0.0 manifest (Codex reads it); .claude-plugin/ and .cursor-plugin/ hold the same metadata
   skills/<skill-name>/        #   SOURCE — committed; a plugin install copies the whole plugin folder
     SKILL.md                  #     the skill itself: description, working style, checklist, validate, done-when
     references/*.md           #     detail read only when a branch needs it (rules + why, procedures)
     scripts/*                 #     deterministic helpers the skill runs (linted, --help, structured output)
     agents/openai.yaml        #     Codex display name and short description (and invocation policy when SKILL.md sets one)
-skills-devops, skills-utils   # symlinks to plugins/devops/skills and plugins/utils/skills, for browsing only
-.claude-plugin/marketplace.json  # marketplaces listing both plugins: Claude Code (also read by Copilot and npx skills),
+skills-devops, skills-agent-dev, skills-utils # symlinks to each plugin's skills folder, for browsing only
+.claude-plugin/marketplace.json  # marketplaces listing every plugin: Claude Code (also read by Copilot and npx skills),
 .agents/plugins/marketplace.json #   Codex,
 .cursor-plugin/marketplace.json  #   and Cursor; package.json points Pi at plugins/*/skills
 evals/README.md               # what the evals folder holds; points to the eval guides in docs/
@@ -94,7 +94,7 @@ smoke runs and partial suites in coverage notes until full-suite validation is c
 
 ## Publishing a skill
 
-A skill ships in the plugin whose `skills/` folder holds it: `plugins/devops/skills/` for DevOps and platform work, `plugins/utils/skills/` for anything else.
+A skill ships in the plugin whose `skills/` folder holds it: `plugins/devops/skills/` for DevOps and platform work, `plugins/agent-dev/skills/` for building and improving agent skills, `plugins/utils/skills/` for anything else.
 Every harness loads a plugin's whole `skills/` folder, so the folder decides which skills a plugin ships.
 When you add, rename, or remove a skill, also update the README skills table, the skills table in `plugins/<group>/README.md`, the plugin's `skills` list in `.claude-plugin/marketplace.json`, the plugin's group in `skills.sh.json`, and give the skill an `agents/openai.yaml`.
 That `skills` list repeats the folder because `npx skills list` groups a skill under its plugin only when the marketplace entry lists the skill's path; Claude Code adds the list to its folder scan and loads each skill once.
