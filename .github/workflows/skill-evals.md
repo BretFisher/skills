@@ -34,6 +34,9 @@ timeout-minutes: 45
 # The API proxy counts the model calls of every eval run, not only the calls of the workflow agent.
 max-turns: 2000
 max-turn-cache-misses: 50
+# The daily guardrail stops the agent when an earlier run left no usage record, for example a run that
+# failed before the agent started. `max-ai-credits` still limits each run (default 1000).
+max-daily-ai-credits: -1
 post-steps:
   - name: Write the eval result to the job summary
     if: always()
