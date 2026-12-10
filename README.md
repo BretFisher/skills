@@ -103,6 +103,7 @@ To update later, run `copilot plugin marketplace update bretfisher`, then `copil
 | [`gha-audit`](plugins/devops/skills/gha-audit/SKILL.md)                                     | `bretfisher-devops` | Type `/gha-audit [file]` when you want a workflow audit now. It runs the audit path of [`github-actions-workflow-pro`](plugins/devops/skills/github-actions-workflow-pro/SKILL.md): scanners first, then a report and a proposed diff.                                                                            |
 | [`k8s-catch-up`](plugins/devops/skills/k8s-catch-up/SKILL.md)                               | `bretfisher-devops` | Use it when you write Kubernetes manifests or Helm templates, run `kubectl`, or ask what a recent Kubernetes version can do. It teaches the agent the features that reached beta or GA after its training data ended (now v1.35 to v1.37).                                                                        |
 | [`k8s-podspec-pro`](plugins/devops/skills/k8s-podspec-pro/SKILL.md)                         | `bretfisher-devops` | Use it when you write or review a Kubernetes workload (Deployment, StatefulSet, DaemonSet, Job, CronJob, Pod), or a Helm chart or Kustomize base that renders one. It applies the hardened pod spec recommendations from [BretFisher/podspec](https://github.com/BretFisher/podspec) and checks it with a script. |
+| [`post-incident-review`](plugins/devops/skills/post-incident-review/SKILL.md)               | `bretfisher-devops` | Use it when you need a postmortem, a root cause analysis, or an incident timeline after an outage. It drafts a blameless review in which every fact has a source, and it creates follow-up issues only after you confirm them.                                                                                    |
 | [`super-linting`](plugins/devops/skills/super-linting/SKILL.md)                             | `bretfisher-devops` | Use it when you add, choose, or standardize linters for local development. It picks the right linter for each file type and adds them to a `make lint` target, so code is linted before each commit.                                                                                                              |
 | [`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md)                      | `bretfisher-utils`  | Use it when the agent must see a native macOS app or a desktop window. It captures the screen, a window, or a region. Web pages go to a browser automation tool.                                                                                                                                                  |
 
@@ -187,7 +188,7 @@ Details: [`evals/super-linting/coverage.md`](evals/super-linting/coverage.md).
 
 Details: [`evals/gha-audit/coverage.md`](evals/gha-audit/coverage.md).
 
-[`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) has no evals yet.
+[`post-incident-review`](plugins/devops/skills/post-incident-review/SKILL.md) and [`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) have no evals yet.
 
 ## Makefile
 

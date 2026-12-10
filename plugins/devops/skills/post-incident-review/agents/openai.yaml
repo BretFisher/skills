@@ -1,0 +1,5 @@
+interface:
+  display_name: "Post-Incident Review"
+  short_description: "Draft a blameless, sourced post-incident review"
+  brand_color: "#DB631B"
+  default_prompt: "Draft the post-incident review from these incident notes."
