@@ -107,5 +107,12 @@ a plain answer writes no reason comments, so they guard the skill's own wording 
 gain. The one with-skill failure is e1#15 again: finding 10 of the review says to set
 `allowPrivilegeEscalation: false` and `privileged: false` and gives no reason.
 
+After iteration 3-haiku55, the `image` row of SKILL.md and the version tag paragraph of why.md were
+reworded: the digest makes the image that runs the exact one CI tested, and a re-pushed tag gives pods
+different code because each node resolves the tag when that node pulls (kubelet `EnsureImageExists`; the
+Deployment controller never resolves a tag). No rule and no assertion changed. A smoke run of e0 alone on
+Haiku 5.5 (iteration 4-haiku55-smoke, one run per cell) scored 16/16 with the skill and 10/16 without, the
+same as iteration 3-haiku55. It is not a full suite, so the table keeps the iteration 3-haiku55 row.
+
 Next: Opus 5.5 (`claude-opus-5-5`, medium) full suite, and a Sonnet 5.5 run of the corrected skill so the
 rows count the same 61 assertions.
