@@ -1,6 +1,6 @@
 # Installing the scanners
 
-Read this when a tool is absent, the user chose to install it, and the machine has no Homebrew: Linux without `brew`, Windows, or WSL. Where `brew` exists, `scripts/scan.sh` and `scripts/validate.sh` already print the `brew install` command, and that is the whole answer.
+Read this when a tool is absent and the user wants it: the install command for a machine with no Homebrew (Linux without `brew`, Windows, or WSL), or a `docker run` sample when they would rather install nothing. Where `brew` exists, `scripts/scan.sh` and `scripts/validate.sh` already print the `brew install` command.
 
 Find the system first, because the command depends on it: `uname -s` prints `Darwin` on macOS, `Linux` on Linux and inside WSL (there `uname -r` contains `microsoft`), and `MINGW` or `MSYS` in Git Bash on Windows. Offer the command from the matching column and wait, because installing software on the user's machine is their decision. A column with several commands lists them in the order to offer.
 
@@ -19,6 +19,19 @@ Last checked: 2026-12-09. The upstream page is the current source and this table
 Homebrew also runs on Linux and inside WSL. When the user has it or wants it, one command covers every row: `brew install actionlint shellcheck zizmor poutine pinact bretfisher/tap/gasa gh`.
 
 `go install` puts the binary in `$(go env GOPATH)/bin`, and `uv tool install` and `pipx install` put it in `~/.local/bin`. When `command -v <tool>` still finds nothing after an install, check that directory is on `PATH` before reporting a failed install, because a fresh shell profile often leaves it out.
+
+## Run from an official image instead
+
+When the user would rather install nothing and Docker is running, give them the sample for that tool, run from the repo root. Each line uses the tool's own official image; `pinact` and `gh` publish none.
+
+```bash
+docker run --rm -v "$PWD:/repo:ro" --workdir /repo rhysd/actionlint:latest
+docker run --rm -v "$PWD:/src:ro" -e GH_TOKEN ghcr.io/zizmorcore/zizmor:latest --collect=all /src
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/boostsecurityio/poutine:latest analyze_local /repo
+docker run --rm -e GITHUB_TOKEN ghcr.io/bretfisher/gasa:latest run <owner>/<repo>
+```
+
+`-e GH_TOKEN` and `-e GITHUB_TOKEN` pass a token the user has already exported, by name, so its value stays out of the command. The actionlint image includes shellcheck. The skill's scripts run local binaries only, so a tool run this way still prints `absent` from `scripts/validate.sh`: report the container's result for that tool beside it.
 
 ## Windows: WSL or Git Bash
 
