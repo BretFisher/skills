@@ -159,6 +159,7 @@ Details: [`evals/docker-pro/coverage.md`](evals/docker-pro/coverage.md).
 
 | Model      | Without skill | With skill | Gain |
 | ---------- | ------------- | ---------- | ---- |
+| Haiku 5.5  | 59%           | 98%        | +39  |
 | Sonnet 5.5 | 58%           | 98%        | +40  |
 
 Details: [`evals/k8s-podspec-pro/coverage.md`](evals/k8s-podspec-pro/coverage.md).

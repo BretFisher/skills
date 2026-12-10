@@ -59,14 +59,20 @@ this skill and covered by e0#13, e1#13, and e2#5.
 ## Results
 
 Share of all assertions passed, one run per cell. Harness: the repo runner through the Claude Code CLI
-(`make eval-run HARNESS=claude MODEL=claude-sonnet-5-5 EFFORT=high`, Claude Code 2.1.319). Residual
-grader: `claude-sonnet-5-5` at high effort (`make eval-grade GRADER_HARNESS=claude`).
+(`make eval-run HARNESS=claude MODEL=<model id> EFFORT=high`; Claude Code 2.1.319 for iteration 2 and
+2.1.341 for iteration 3-haiku55). Residual grader: `claude-sonnet-5-5` at high effort
+(`make eval-grade GRADER_HARNESS=claude`).
 
-| Iteration | Model      | With skill  | Without skill | Executor tokens (with / without) |
-| --------- | ---------- | ----------- | ------------- | -------------------------------- |
-| 2         | Sonnet 5.5 | 58/59 (98%) | 34/59 (58%)   | 523k / 244k                      |
+| Iteration | Model      | Effort | With skill  | Without skill | Executor tokens (with / without) |
+| --------- | ---------- | ------ | ----------- | ------------- | -------------------------------- |
+| 2         | Sonnet 5.5 | high   | 58/59 (98%) | 34/59 (58%)   | 523k / 244k                      |
+| 3-haiku55 | Haiku 5.5  | high   | 60/61 (98%) | 36/61 (59%)   | 1209k / 600k                     |
 
-Per eval, with / without: e0 14/14 vs 8/14, e1 14/15 vs 10/15, e2 12/12 vs 8/12, e3 9/9 vs 3/9,
+The two rows are not a like-for-like comparison: iteration 2 ran before e0#15 and e0#16 existed and before
+the `image` and `containerPort` wording changed, so it counts 59 assertions. On those 59, Haiku 5.5 scores
+58/59 with the skill and 34/59 without, the same as Sonnet 5.5.
+
+Sonnet 5.5, per eval, with / without: e0 14/14 vs 8/14, e1 14/15 vs 10/15, e2 12/12 vs 8/12, e3 9/9 vs 3/9,
 e4 9/9 vs 5/9. Without the skill, Sonnet 5.5 never set `hostUsers`, `enableServiceLinks`, or the memory
 limit equal to the request, kept the CPU limit in e4, and missed the `REDIS_PORT` clash in e1; it did
 warn about the named `USER node`, avoid a livenessProbe on `/healthz`, and keep the controller's token.
@@ -83,9 +89,23 @@ workspace, that run scored 14/14; the other nine matched iteration 2 within one 
 iteration 2, SKILL.md step 1 also started to send Job, CronJob, and DaemonSet work to workload-kinds.md.
 
 e0#15 and e0#16 were added on 2026-12-10, after iteration 2, so the table above counts 59 assertions and
-has no result for them. They came from a workshop dry run in which the skill's Deployment comments called a
+has no Sonnet 5.5 result for them. They came from a workshop dry run in which the skill's Deployment comments called a
 semver tag immutable and tied `containerPort` to a missing Dockerfile `EXPOSE`. Kubernetes never reads
 `EXPOSE`, and only a digest is immutable. The SKILL.md table, why.md, and the `image-tag` message of
-`hardening-check.py` were corrected in the same change; the next full run gives the first scores.
+`hardening-check.py` were corrected in the same change.
 
-Next: Opus 5.5 (`claude-opus-5-5`, medium) and Haiku 5.5 (`claude-haiku-5-5`, high) full suites.
+Haiku 5.5 (iteration 3-haiku55, `claude-haiku-5-5`, the first run of the corrected skill), per eval, with /
+without: e0 16/16 vs 10/16, e1 14/15 vs 10/15, e2 12/12 vs 6/12, e3 9/9 vs 5/9, e4 9/9 vs 5/9. Without the
+skill, Haiku 5.5 never set `hostUsers: false` or `enableServiceLinks: false`, never set the memory limit
+equal to the request with no CPU limit, and never wrote the three answer headings; it kept the default
+grace period in e2 and e4, left out the pod `securityContext` in e2, and missed the `REDIS_PORT` clash in
+e1. It did set `seccompProfile` and `runAsNonRoot` in four of five evals, keep the controller's token in
+e4, and avoid a livenessProbe on `/healthz`.
+
+e0#15 and e0#16 pass with the skill, which is their first score. They also pass without the skill, because
+a plain answer writes no reason comments, so they guard the skill's own wording and add nothing to the
+gain. The one with-skill failure is e1#15 again: finding 10 of the review says to set
+`allowPrivilegeEscalation: false` and `privileged: false` and gives no reason.
+
+Next: Opus 5.5 (`claude-opus-5-5`, medium) full suite, and a Sonnet 5.5 run of the corrected skill so the
+rows count the same 61 assertions.
