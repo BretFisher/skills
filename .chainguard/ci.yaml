@@ -1,4 +1,4 @@
-# Chainguard Checks. No `network` key, so the check VM has no outbound access.
+# Chainguard Checks. No check has a `network` key, so a check VM has no outbound access.
 version: 1
 environment:
   packages: [python-3.13, git, make, yq]
@@ -7,3 +7,17 @@ checks:
     description: Eval harness and checker regression tests. No model calls.
     cmd: make eval-test
     timeout: 5m
+  # Calls Claude, so it runs on request only: `run-ci skill-evals` in a Workspaces session, where the
+  # session host adds the Claude credential outside the VM. A check VM on a pull request has no Claude
+  # credential, because Checks has no secrets and no workload identity for Anthropic.
+  skill-evals:
+    description: Evals of each skill that the branch changes, on the copy from main and the copy from the branch.
+    when: {requested: true}
+    script: |
+      status=0
+      scripts/ci-evals.py --base origin/main || status=$?
+      echo '::sandbox-summary::'
+      cat skill-evals.md
+      echo '::end-sandbox-summary::'
+      exit "$status"
+    timeout: 45m

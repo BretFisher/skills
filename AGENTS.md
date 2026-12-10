@@ -25,7 +25,7 @@ evals/<skill-name>/           # EVAL DEFINITIONS — committed; outside the skil
   coverage.md                 #   maps every rule line to the assertion that proves it, or names the gap; records each assertion's kind
   runs/iteration-N/           #   RUN ARTIFACTS — gitignored: transcripts, grading.json, timing.json, benchmark.*
 evals/_dashboard/             # gitignored: build-dashboard.py and the dashboard.html it builds from every run
-.chainguard/                  # Chainguard Checks: ci.yaml runs `make eval-test` on each pull request with no network; develop.yaml is the Workspaces session environment
+.chainguard/                  # Chainguard Checks: ci.yaml runs `make eval-test` on each pull request with no network, and `skill-evals` (scripts/ci-evals.py) on request; develop.yaml is the Workspaces session environment
 .dagger/modules/install-tests/ # Dagger checks that install the skills into each harness (`make test-install`); sdk/ and clients/ are generated
 docs/                         # human-facing guides: README.md (index and shared eval terms), eval-design.md (history, decisions, layout, gaps), eval-walkthrough.md (how a run works), lessons-learned.md (what improved the skill and evals)
 ```

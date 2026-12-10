@@ -190,29 +190,6 @@ README.md
 
 `.git` is the headline addition: it's often huge and carries full history (including any secrets ever committed), and it's almost never needed inside an image.
 
-## Always Add a Bake File
-
-Add a `docker-bake.hcl` so builds are defined as reproducible, version-controlled config instead of long, drifting `docker build` command lines. Bake (`docker buildx bake`) reads it to build one or many targets with consistent tags, platforms, and args — and it's what CI should call so local and CI builds stay identical.
-
-```hcl
-variable "TAG" {
-  default = "latest"
-}
-
-group "default" {
-  targets = ["app"]
-}
-
-target "app" {
-  context    = "."
-  dockerfile = "Dockerfile"
-  tags       = ["myapp:${TAG}"]
-  # platforms = ["linux/amd64", "linux/arm64"]   # uncomment for multi-arch
-}
-```
-
-Build with `docker buildx bake` (the `default` group) or `docker buildx bake app`. Override variables at runtime (`TAG=v2 docker buildx bake`) or per-target (`--set app.platforms=linux/arm64`). Use `inherits` to share a base target's settings and `matrix` to fan one target into variants. Note that `docker buildx bake` with no `-f` auto-discovers `compose.yaml` _before_ `docker-bake.hcl` and turns service `build:` blocks into targets — so if a repo has both, point CI at the file you mean with `-f docker-bake.hcl`.
-
 ## Compose for Local Dev
 
 For first-time setup without a Compose file, finish the requested build files and offer to add `compose.yaml` in the final answer. Leave Compose creation pending approval so the user controls local-development scope. When the user is unavailable, include the offer for their next response. If a Compose file already exists, modernize it in place.
