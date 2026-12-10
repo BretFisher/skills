@@ -81,6 +81,30 @@
       }
     },
     {
+      "name": "bretfisher-agent-dev",
+      "displayName": "Bret Fisher Agent Dev Skills",
+      "source": "./plugins/agent-dev",
+      "skills": ["./skills/skill-tune-up"],
+      "description": "Skills for building and improving your own agent skills, such as skill-tune-up, which reviews a skill and its evals and reports small changes that make it more deterministic and cheaper to test.",
+      "category": "development",
+      "tags": ["agent-skills", "evals", "skill-development"],
+      "keywords": [
+        "agent-skills",
+        "skills",
+        "evals",
+        "skill-development",
+        "agents",
+        "prompt-engineering"
+      ],
+      "author": {
+        "name": "Bret Fisher",
+        "url": "https://www.bretfisher.com"
+      },
+      "homepage": "https://github.com/BretFisher/skills#readme",
+      "repository": "https://github.com/BretFisher/skills",
+      "license": "MIT"
+    },
+    {
       "name": "bretfisher-utils",
       "displayName": "Bret Fisher Utilities",
       "source": "./plugins/utils",

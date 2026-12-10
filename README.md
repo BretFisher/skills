@@ -3,11 +3,11 @@
 [![skills.sh](https://skills.sh/b/bretfisher/skills)](https://skills.sh/bretfisher/skills)
 
 A bunch of skills for daily work in DevOps, grouped into plugins under `./plugins/<group>/skills/`.
-The [`skills-devops`](skills-devops) and [`skills-utils`](skills-utils) symlinks at the repo root point to those folders.
+The [`skills-devops`](skills-devops), [`skills-agent-dev`](skills-agent-dev), and [`skills-utils`](skills-utils) symlinks at the repo root point to those folders.
 
 ## Install
 
-Skills come in two plugins, so you can install only the group you want: `bretfisher-devops` and `bretfisher-utils`.
+Skills come in three plugins, so you can install only the group you want: `bretfisher-devops`, `bretfisher-agent-dev`, and `bretfisher-utils`.
 
 ### Any agent, with `npx skills`
 
@@ -57,19 +57,21 @@ A plugin install gets the whole group and updates with the marketplace.
 ```text
 /plugin marketplace add bretfisher/skills
 /plugin install bretfisher-devops@bretfisher
+/plugin install bretfisher-agent-dev@bretfisher
 /plugin install bretfisher-utils@bretfisher
 ```
 
 To get every new commit automatically, open `/plugin`, go to **Marketplaces**, select `bretfisher`, and choose **Enable auto-update**.
 If you installed the old `bretfisher-skills` plugin, run the `bretfisher-devops` install line once: updating the marketplace removes the old plugin.
 
-**Claude Desktop and claude.ai:** open **Customize** > **Plugins**, add the marketplace `bretfisher/skills`, then install `bretfisher-devops` and `bretfisher-utils`.
+**Claude Desktop and claude.ai:** open **Customize** > **Plugins**, add the marketplace `bretfisher/skills`, then install `bretfisher-devops`, `bretfisher-agent-dev`, and `bretfisher-utils`.
 
 **Codex:**
 
 ```bash
 codex plugin marketplace add bretfisher/skills
 codex plugin add bretfisher-devops@bretfisher
+codex plugin add bretfisher-agent-dev@bretfisher
 codex plugin add bretfisher-utils@bretfisher
 ```
 
@@ -83,6 +85,7 @@ For one user, `npx skills add bretfisher/skills -g -a cursor` installs the same 
 ```bash
 copilot plugin marketplace add bretfisher/skills
 copilot plugin install bretfisher-devops@bretfisher
+copilot plugin install bretfisher-agent-dev@bretfisher
 copilot plugin install bretfisher-utils@bretfisher
 ```
 
@@ -96,15 +99,16 @@ To update later, run `copilot plugin marketplace update bretfisher`, then `copil
 
 ## Skills
 
-| Skill                                                                                       | Plugin              | Purpose                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`docker-pro`](plugins/devops/skills/docker-pro/SKILL.md)                                   | `bretfisher-devops` | Use it when you create or change a Dockerfile, `.dockerignore`, Bake file, or Compose file. It applies modern Docker and BuildKit features and security best practices from a Docker Captain.                                                                                                                     |
-| [`github-actions-workflow-pro`](plugins/devops/skills/github-actions-workflow-pro/SKILL.md) | `bretfisher-devops` | Use it when you create, edit, audit, or speed up a GitHub Actions workflow. It applies opinionated security and speed defaults.                                                                                                                                                                                   |
-| [`gha-audit`](plugins/devops/skills/gha-audit/SKILL.md)                                     | `bretfisher-devops` | Type `/gha-audit [file]` when you want a workflow audit now. It runs the audit path of [`github-actions-workflow-pro`](plugins/devops/skills/github-actions-workflow-pro/SKILL.md): scanners first, then a report and a proposed diff.                                                                            |
-| [`k8s-catch-up`](plugins/devops/skills/k8s-catch-up/SKILL.md)                               | `bretfisher-devops` | Use it when you write Kubernetes manifests or Helm templates, run `kubectl`, or ask what a recent Kubernetes version can do. It teaches the agent the features that reached beta or GA after its training data ended (now v1.35 to v1.37).                                                                        |
-| [`k8s-podspec-pro`](plugins/devops/skills/k8s-podspec-pro/SKILL.md)                         | `bretfisher-devops` | Use it when you write or review a Kubernetes workload (Deployment, StatefulSet, DaemonSet, Job, CronJob, Pod), or a Helm chart or Kustomize base that renders one. It applies the hardened pod spec recommendations from [BretFisher/podspec](https://github.com/BretFisher/podspec) and checks it with a script. |
-| [`super-linting`](plugins/devops/skills/super-linting/SKILL.md)                             | `bretfisher-devops` | Use it when you add, choose, or standardize linters for local development. It picks the right linter for each file type and adds them to a `make lint` target, so code is linted before each commit.                                                                                                              |
-| [`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md)                      | `bretfisher-utils`  | Use it when the agent must see a native macOS app or a desktop window. It captures the screen, a window, or a region. Web pages go to a browser automation tool.                                                                                                                                                  |
+| Skill                                                                                       | Plugin                 | Purpose                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`docker-pro`](plugins/devops/skills/docker-pro/SKILL.md)                                   | `bretfisher-devops`    | Use it when you create or change a Dockerfile, `.dockerignore`, Bake file, or Compose file. It applies modern Docker and BuildKit features and security best practices from a Docker Captain.                                                                                                                     |
+| [`github-actions-workflow-pro`](plugins/devops/skills/github-actions-workflow-pro/SKILL.md) | `bretfisher-devops`    | Use it when you create, edit, audit, or speed up a GitHub Actions workflow. It applies opinionated security and speed defaults.                                                                                                                                                                                   |
+| [`gha-audit`](plugins/devops/skills/gha-audit/SKILL.md)                                     | `bretfisher-devops`    | Type `/gha-audit [file]` when you want a workflow audit now. It runs the audit path of [`github-actions-workflow-pro`](plugins/devops/skills/github-actions-workflow-pro/SKILL.md): scanners first, then a report and a proposed diff.                                                                            |
+| [`k8s-catch-up`](plugins/devops/skills/k8s-catch-up/SKILL.md)                               | `bretfisher-devops`    | Use it when you write Kubernetes manifests or Helm templates, run `kubectl`, or ask what a recent Kubernetes version can do. It teaches the agent the features that reached beta or GA after its training data ended (now v1.35 to v1.37).                                                                        |
+| [`k8s-podspec-pro`](plugins/devops/skills/k8s-podspec-pro/SKILL.md)                         | `bretfisher-devops`    | Use it when you write or review a Kubernetes workload (Deployment, StatefulSet, DaemonSet, Job, CronJob, Pod), or a Helm chart or Kustomize base that renders one. It applies the hardened pod spec recommendations from [BretFisher/podspec](https://github.com/BretFisher/podspec) and checks it with a script. |
+| [`super-linting`](plugins/devops/skills/super-linting/SKILL.md)                             | `bretfisher-devops`    | Use it when you add, choose, or standardize linters for local development. It picks the right linter for each file type and adds them to a `make lint` target, so code is linted before each commit.                                                                                                              |
+| [`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md)                      | `bretfisher-utils`     | Use it when the agent must see a native macOS app or a desktop window. It captures the screen, a window, or a region. Web pages go to a browser automation tool.                                                                                                                                                  |
+| [`skill-tune-up`](plugins/agent-dev/skills/skill-tune-up/SKILL.md)                          | `bretfisher-agent-dev` | Use it when you want to improve a skill you already have. It reviews the skill and its evals, then reports a short ranked list of small changes: steps to make deterministic, evals to make cheaper, and evals that test no real use.                                                                             |
 
 ## Does the skill help?
 
@@ -187,7 +191,7 @@ Details: [`evals/super-linting/coverage.md`](evals/super-linting/coverage.md).
 
 Details: [`evals/gha-audit/coverage.md`](evals/gha-audit/coverage.md).
 
-[`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) has no evals yet.
+[`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) and [`skill-tune-up`](plugins/agent-dev/skills/skill-tune-up/SKILL.md) have no evals yet.
 
 ## Makefile
 

@@ -15,6 +15,11 @@
       ]
     },
     {
+      "title": "Agent Dev",
+      "description": "The bretfisher-agent-dev plugin: skills for building and improving your own agent skills.",
+      "skills": ["skill-tune-up"]
+    },
+    {
       "title": "Utilities",
       "description": "The bretfisher-utils plugin: small developer utilities for agents.",
       "skills": ["screencapture-mac"]

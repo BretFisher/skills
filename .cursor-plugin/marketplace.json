@@ -14,6 +14,12 @@
       "category": "devops"
     },
     {
+      "name": "bretfisher-agent-dev",
+      "source": "plugins/agent-dev",
+      "description": "Skills for building and improving your own agent skills, such as skill-tune-up, which reviews a skill and its evals and reports small changes that make it more deterministic and cheaper to test.",
+      "category": "development"
+    },
+    {
       "name": "bretfisher-utils",
       "source": "plugins/utils",
       "description": "Small developer utilities for agents, such as screencapture-mac, which lets the agent screenshot native macOS apps to see what you see.",

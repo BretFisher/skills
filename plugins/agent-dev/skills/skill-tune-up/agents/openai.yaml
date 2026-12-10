@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Tune-Up"
+  short_description: "Find small fixes for a skill and its evals"
+  brand_color: "#DB631B"
+  default_prompt: "Tune up one of my skills and its evals, and report what to change first."
