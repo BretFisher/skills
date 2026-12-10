@@ -11,12 +11,13 @@ It reports a ranked list of small changes and edits nothing until the user picks
 
 ## Working style
 
-1. Find the files. Read the skill's `SKILL.md`, list its `scripts/` and `references/`, and find its evals: an `evals/` folder inside the skill, or a folder named after the skill elsewhere in the repo. Read the repo's `AGENTS.md` or `CLAUDE.md` when it has one, and let its rules for skills and evals win over this skill, because the user already settled them.
-2. Count before you judge. Note the lines in `SKILL.md`, the number of evals and assertions, and how many assertions a program grades today. When past run results exist (grades, timing, token counts, a benchmark), read them and cite their numbers. Leave the evals unrun unless the user asks, because a run costs far more than this review.
-3. Run the three passes below in order. When the skill has no evals, say so, skip passes 2 and 3, and name the two or three evals most worth writing.
-4. Quote the evidence for every finding: the line of the skill, or the name of the eval and its assertion. A finding without a quote is a guess, and the user cannot check it. Open a fixture before you call it clean or large, for the same reason.
-5. Report with the template at the end, at most five findings per pass, ranked by benefit for the work. Then ask which ones to apply.
-6. Apply each chosen finding as its own small change, and run the skill's own checks after it, so one bad change is easy to find and undo.
+1. Ask one question before you read anything: "Do you want the report as text in the chat, or as an HTML dashboard file?" Skip the question when the request already names one. Use text when nobody can answer, as in a headless or scheduled run, because text needs no file and no second turn.
+2. Find the files. Read the skill's `SKILL.md`, list its `scripts/` and `references/`, and find its evals: an `evals/` folder inside the skill, or a folder named after the skill elsewhere in the repo. Read the repo's `AGENTS.md` or `CLAUDE.md` when it has one, and let its rules for skills and evals win over this skill, because the user already settled them.
+3. Count before you judge. Note the lines in `SKILL.md`, the number of evals and assertions, and how many assertions a program grades today. When past run results exist (grades, timing, token counts, a benchmark), read them and cite their numbers. Leave the evals unrun unless the user asks, because a run costs far more than this review.
+4. Run the three passes below in order. When the skill has no evals, say so, skip passes 2 and 3, and name the two or three evals most worth writing.
+5. Quote the evidence for every finding: the line of the skill, or the name of the eval and its assertion. A finding without a quote is a guess, and the user cannot check it. Open a fixture before you call it clean or large, for the same reason.
+6. Report at most five findings per pass, ranked by benefit for the work. For text, fill in the report template below. For HTML, follow **HTML dashboard** below. In both, a row is a change to make: what you checked and found fine goes in one sentence of notes for that pass, so the counts stay true. Then ask which ones to apply.
+7. Apply each chosen finding as its own small change, and run the skill's own checks after it, so one bad change is easy to find and undo.
 
 ## Pass 1: make the skill more deterministic
 
@@ -91,5 +92,13 @@ The three findings with the most benefit for the least work, by number.
 ```
 
 Size is S for one edit of a few lines, M for a new script or fixture, and L for a restructure.
-A row is a change to make: put what you checked and found fine in one sentence under the table.
 Write "None found" in a pass with no findings, because an empty pass is a result too.
+
+## HTML dashboard
+
+The dashboard holds the same findings as the text report, so the script draws the page and you write only the data.
+
+1. Run `scripts/dashboard.py --example` to see the input shape. A finding id is the pass number, a dot, and the row number.
+2. Write the findings to `tune-up-<skill-name>.json` in the system temp directory, so the user's repo gains one file and not two.
+3. Run `scripts/dashboard.py <that-json> tune-up-<skill-name>.html` from the user's current directory. Exit code 2 names the key to fix; fix the JSON and run it again.
+4. Answer in the chat with the path of the HTML file and the "Do first" list only, because the dashboard holds the rest.
