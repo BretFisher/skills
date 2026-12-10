@@ -19,10 +19,12 @@ Exit 1 when a run did not finish; the pass rates never change the exit code.
 
 import argparse
 import concurrent.futures
+import io
 import json
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 from pathlib import Path
 
@@ -42,8 +44,8 @@ def changed_skills(base):
 def export(base, dest, skills=()):
     """Copy the base ref to dest, then replace each named skill folder with the working tree's copy."""
     dest.mkdir()
-    archive = subprocess.Popen(["git", "archive", base], cwd=ROOT, stdout=subprocess.PIPE)
-    subprocess.run(["tar", "-x", "-C", dest], stdin=archive.stdout, check=True)
+    archive = subprocess.run(["git", "archive", base], cwd=ROOT, check=True, capture_output=True).stdout
+    tarfile.open(fileobj=io.BytesIO(archive)).extractall(dest, filter="data")
     for skill in skills:
         for old in dest.glob(f"plugins/*/skills/{skill}"):
             shutil.rmtree(old)
