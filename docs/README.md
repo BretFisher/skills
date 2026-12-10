@@ -16,6 +16,7 @@ Read these guides in this order:
 | [eval-opencode.md](eval-opencode.md)       | The repo-owned CLI runner: commands, the OpenCode and Claude Code adapters, isolation, and reporting          | You run `make eval-run` or compare harnesses             |
 | [lessons-learned.md](lessons-learned.md)   | What made the skills and the evals cheaper, faster, and easier to prove, with the measurements                | You write a new skill or a new eval                      |
 | [eval-research.md](eval-research.md)       | What two articles and four eval tools teach about evals, how this repo compares, and the improvements to make | You plan a change to the eval system, or you teach evals |
+| [eval-ci.md](eval-ci.md)                   | The `Skill evals` workflow: what a pull request runs, why it cannot change its checks, and the cost settings  | You change a skill, or you copy the workflow             |
 
 The eval definitions and the harness code are in [`evals/`](../evals/).
 
