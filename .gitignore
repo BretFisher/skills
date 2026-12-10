@@ -9,6 +9,9 @@ evals/.export-redact
 # eval-only signing key from `make eval-key`; a private key is never committed, even a throwaway one
 evals/.eval-key/
 
+# Result file of scripts/ci-evals.py
+/skill-evals.md
+
 # macOS Finder metadata
 .DS_Store
 
