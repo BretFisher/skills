@@ -105,6 +105,7 @@ To update later, run `copilot plugin marketplace update bretfisher`, then `copil
 | [`k8s-podspec-pro`](plugins/devops/skills/k8s-podspec-pro/SKILL.md)                         | `bretfisher-devops` | Use it when you write or review a Kubernetes workload (Deployment, StatefulSet, DaemonSet, Job, CronJob, Pod), or a Helm chart or Kustomize base that renders one. It applies the hardened pod spec recommendations from [BretFisher/podspec](https://github.com/BretFisher/podspec) and checks it with a script. |
 | [`super-linting`](plugins/devops/skills/super-linting/SKILL.md)                             | `bretfisher-devops` | Use it when you add, choose, or standardize linters for local development. It picks the right linter for each file type and adds them to a `make lint` target, so code is linted before each commit.                                                                                                              |
 | [`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md)                      | `bretfisher-utils`  | Use it when the agent must see a native macOS app or a desktop window. It captures the screen, a window, or a region. Web pages go to a browser automation tool.                                                                                                                                                  |
+| [`skill-tune-up`](plugins/utils/skills/skill-tune-up/SKILL.md)                              | `bretfisher-utils`  | Use it when you want to improve a skill you already have. It reviews the skill and its evals, then reports a short ranked list of small changes: steps to make deterministic, evals to make cheaper, and evals that test no real use.                                                                             |
 
 ## Does the skill help?
 
@@ -187,7 +188,7 @@ Details: [`evals/super-linting/coverage.md`](evals/super-linting/coverage.md).
 
 Details: [`evals/gha-audit/coverage.md`](evals/gha-audit/coverage.md).
 
-[`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) has no evals yet.
+[`screencapture-mac`](plugins/utils/skills/screencapture-mac/SKILL.md) and [`skill-tune-up`](plugins/utils/skills/skill-tune-up/SKILL.md) have no evals yet.
 
 ## Makefile
 

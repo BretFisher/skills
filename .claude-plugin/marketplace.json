@@ -84,7 +84,7 @@
       "name": "bretfisher-utils",
       "displayName": "Bret Fisher Utilities",
       "source": "./plugins/utils",
-      "skills": ["./skills/screencapture-mac"],
+      "skills": ["./skills/screencapture-mac", "./skills/skill-tune-up"],
       "description": "Small developer utilities for agents, such as screencapture-mac, which lets the agent screenshot native macOS apps to see what you see.",
       "category": "utilities",
       "tags": ["macos", "screenshot", "gui", "desktop"],
