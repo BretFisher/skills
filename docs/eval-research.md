@@ -35,7 +35,7 @@ The score is the share of assertions that passed, and the gain is the difference
 | 3    | `make eval-check`     | no         | `checks.py` decides each assertion that a program can decide, and leaves `passed: null` on the rest     |
 | 4    | `make eval-grade`     | yes        | A grader model with no tools decides the null assertions from excerpts                                  |
 | 5    | `make eval-finalize`  | no         | Fails if a null stays                                                                                   |
-| 6    | `make eval-benchmark` | no         | Rejects mixed models, changed assertions, and missing evidence, then writes `benchmark.json` and `.md`  |
+| 6    | `make eval-benchmark` | no         | Rejects mixed models, missing evidence, and grades that differ from the assertions saved with the run   |
 
 The two arms get the same prompt, fixtures, model, effort, and tools.
 The only difference is one line in the executor prompt that tells the with-skill executor to load the skill (`execute_one` in `evals/harness/runner.py`).
@@ -111,7 +111,8 @@ Each item gives the principle, what it means for a skill eval, and how this repo
    Gap: Level 3 in the Hamel Husain article is an A/B test with real users. Nothing here measures a skill in real sessions.
 6. **The work must not see or change its checks.**
    The verification article: "If a change can modify the check that judges it, the check is broken."
-   This repo: mostly done. The assertions stay outside the executor workspace, the folder names do not tell the test intent, and `make eval-benchmark` rejects an iteration when the assertion text changed after the run.
+   This repo: mostly done. The assertions stay outside the executor workspace, the folder names do not tell the test intent, and `make eval-benchmark` rejects an iteration when the graded assertion text differs from the text that was saved with the run.
+   Limit: it compares saved files with saved files, so a change to `evals.json` or `checks.py` after the grading is not detected.
    Gaps: see [Executor isolation in the Claude Code adapter](#executor-isolation-in-the-claude-code-adapter) and [Evals in CI](#evals-in-ci).
 7. **Do not trust one run, and do not publish a score from the set that you tuned on.**
    A test that is not stable teaches the agent to run it again.
@@ -149,14 +150,15 @@ Three smaller points from the articles apply to a CI gate:
 
 Each improvement has an issue, or a reason why it has none.
 The designs to copy come from a comparison of skill eval tools, made on the same day.
-That comparison found no tool that is better for this repo: no tool runs all the harnesses that this repo targets, and most tools grade with a model first.
+That comparison found no tool that is better for this repo: no tool runs all the harnesses that this repo targets, and no tool has all of the with/without pair, a custom program grader for each skill, and the benchmark rules.
+The tools do not agree on grading: agent-skill-eval grades deterministic assertions first and waza recommends deterministic graders, as this repo does, but `claude plugin eval` has no custom program grader and SkillEvaluator scores mainly with model judges.
 The with/without design is now the usual design. `claude plugin eval`, SkillEvaluator, waza, and agent-skill-eval all use it.
 
 ### Held-out evals
 
 Each skill is written against the same evals that give its published score.
 Thus the with-skill score is a development score: it can be higher than the score on a task that the author did not see.
-No eval tool in the comparison has a held-out set for task evals.
+One compared tool has a design to adapt: the waza optimizer tunes a skill on one split of the tasks, then accepts the best candidate only if its score on a held-out split is not lower than the score of the first version.
 
 - Add one or two evals for each skill that are not used while the skill is edited.
 - Publish the held-out score apart from the development score.
@@ -219,12 +221,13 @@ Issue: [55](https://github.com/BretFisher/skills/issues/55)
 
 ### Executor isolation in the Claude Code adapter
 
-The OpenCode adapter denies the executor each read and edit in this repo (`opencode_config` in `runner.py`).
-The Claude Code adapter has no equal rule: the executor works in a temporary folder, but its `Read` and `Bash` tools can open `evals/<skill>/evals.json` if the executor finds the path.
+The OpenCode adapter denies the `read` and `edit` tools each path in this repo (`opencode_config` in `runner.py`), but it permits the shell, and a shell command can read the same files.
+The Claude Code adapter has no deny rule for the repo: the executor works in a temporary folder, but its `Read` and `Bash` tools can open `evals/<skill>/evals.json` if the executor finds the path.
+Thus tool rules are not file isolation on the two adapters.
 [eval-opencode.md](eval-opencode.md#context-isolation) says that this is context isolation and not a sandbox.
 
-- Add a deny rule for the repo path to the Claude Code adapter, or run the executor in a container.
-- Add a test that an executor cannot read the definitions.
+- Run the executor where the repo is not on the file system: a container, or a different machine. A deny rule for the tools of the Claude Code adapter is a smaller step that closes only the direct path.
+- Add a test for each adapter that an executor cannot read the definitions, with a file tool and with a shell command.
 
 Issue: [56](https://github.com/BretFisher/skills/issues/56)
 
