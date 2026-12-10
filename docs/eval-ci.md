@@ -19,7 +19,7 @@ The script needs no CI system. Run `scripts/ci-evals.py --help` on a branch to g
 
 - The script takes `evals.json`, the fixtures, `checks.py`, the harness, and the Makefile from `main`. It takes only the skill folder from the pull request. Thus a pull request cannot change the check that judges it.
 - A skill is a set of instructions for an agent that has a shell, so a skill from a pull request is untrusted input. gh-aw runs Claude Code in a container behind a network firewall with a read-only GitHub token. The Anthropic API key stays in a proxy outside the container.
-- The workflow agent can run two shell commands only: the script, and `cat` on the result. The agent job has a read-only token, and the workflow gives the agent no way to write to the repository or the pull request. The report jobs of gh-aw can open an issue when a run fails.
+- The workflow agent can run two shell commands only: the script, and `cat` on the result. The agent job has a read-only token. The workflow turns off each safe output and each issue report of gh-aw, which include a `create-issue` output that gh-aw adds by default. Thus a run writes its job summary and nothing else.
 - gh-aw does not run pull requests from forks unless the workflow permits them.
 
 ## Cost settings

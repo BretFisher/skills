@@ -19,6 +19,17 @@ tools:
   github: false
   bash: ["python3 scripts/ci-evals.py:*", "cat skill-evals.md"]
   timeout: 2400
+# The run reports on the pull request only: no failure issue and no no-op tracker issue.
+# The agent has no safe output to scan, so threat detection is off.
+safe-outputs:
+  create-issue: false
+  report-missing-tool: false
+  report-missing-data: false
+  report-incomplete: false
+  report-failure-as-issue: false
+  noop:
+    report-as-issue: false
+  threat-detection: false
 timeout-minutes: 45
 # The API proxy counts the model calls of every eval run, not only the calls of the workflow agent.
 max-turns: 2000
