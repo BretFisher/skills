@@ -104,15 +104,22 @@ does not wait the full time.
 
 ## Image and networking
 
-**Immutable image tag.** A moving tag lets two pods of one Deployment run different code, makes a
-rollback not roll back, and hides which code ran during an incident. A digest (`image:tag@sha256:...`)
-is the strongest pin.
+**Version tag, and a digest to pin it.** A digest (`image:tag@sha256:...`) makes the image that runs the
+exact image CI built and tested, which is the main reason to set it. Kubernetes keeps the tag as text in
+the pod template, and each node resolves it to a digest when that node pulls. A tag that is pushed again
+therefore gives a node that pulls later (a new node, or any pull under `Always`) different code from the
+pods already running, makes a rollback not roll back, and hides which code ran during an incident. A
+version tag (semver, git SHA, build ID) prevents that only while nobody pushes the tag again: most
+registries allow a second push unless tag immutability is turned on, and the shape of a tag proves
+nothing. A digest is the only immutable reference, so the word immutable belongs to digests.
 
 **No `imagePullPolicy`.** The defaults are `Always` for `latest` or no tag and `IfNotPresent` for
 everything else.
 
-**`containerPort`.** Many images have no `EXPOSE`. The port documents the app for readers, and a `name`
-lets probes and Services refer to it.
+**`containerPort`.** The entry documents the app for readers, and a `name` lets probes and Services
+refer to it. It opens and closes nothing: the API reference says a port left out of the list is still
+reachable when the app listens on it. Kubernetes never reads the image's `EXPOSE`, so the Dockerfile
+only tells you which port to write.
 
 **`enableServiceLinks: false`.** The kubelet adds about seven env vars per Service in the namespace
 (`REDIS_PORT=tcp://10.96.12.34:6379` for a Service named `redis`), a copy of Docker's old `--link`.

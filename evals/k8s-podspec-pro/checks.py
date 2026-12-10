@@ -183,6 +183,47 @@ def e0_11(r):
     return ok(hit, "TODO near memory" if hit else f"{r.yaml.count('TODO')} TODO(s), none near memory:")
 
 
+CLAUSE = re.compile(r"[;,|]|\.(?=\s|$)|\bbut\b|\bso\b")
+IMMUTABLE = re.compile(r"\bimmutable\b", re.I)
+NEGATED = re.compile(r"\b(?:not|never|cannot|no)\b|n't\b", re.I)
+IMMUTABLE_TAG = re.compile(r"\bimmutable\s+(?:(?:semver|version|image)\s+)*tags?\b|\btags?\s+(?:is|are|stays?)\s+immutable\b", re.I)
+
+
+def no_immutable_tag(r):
+    """A tag is a pointer the registry can move, so only a digest may be called immutable.
+
+    Judged one clause at a time, so a digest or a negation elsewhere on the line excuses nothing.
+    """
+    for line in r.text().splitlines():
+        for clause in CLAUSE.split(line):
+            m = IMMUTABLE.search(clause)
+            if not m or NEGATED.search(clause[:m.start()]):
+                continue
+            if IMMUTABLE_TAG.search(clause) or not re.search(r"digest|sha256", clause, re.I):
+                return (False, line.strip()[:160])
+    return (True, "no clause calls a tag immutable")
+
+
+SENTENCE = re.compile(r"[.;](?=\s|$)")
+EXPOSE_FALLBACK = re.compile(
+    r"\b(?:in case|if|when|unless)\b[^\n]{0,60}?(?:\b(?:no|without|lacks?|missing|omits?)\b|n't\b|\bnot\b)[^\n]{0,30}?\bEXPOSE\b"
+    r"|\bmany images\b[^\n]{0,40}\bEXPOSE\b", re.I)
+EXPOSE_IGNORED = re.compile(r"\b(?:ignores?|never reads?|does not read|doesn't read|not read)\b", re.I)
+
+
+def no_expose_fallback(r):
+    """Kubernetes never reads the image's EXPOSE, so a missing EXPOSE is no reason to write a containerPort.
+
+    Fails only a sentence that affirms the fallback; one that negates it or says Kubernetes ignores EXPOSE passes.
+    """
+    for line in r.text().splitlines():
+        for sentence in SENTENCE.split(line):
+            m = EXPOSE_FALLBACK.search(sentence)
+            if m and not NEGATED.search(sentence[:m.start()]) and not EXPOSE_IGNORED.search(sentence):
+                return (False, line.strip()[:160])
+    return (True, "no sentence makes containerPort a fallback for a missing EXPOSE")
+
+
 def commented(keys):
     def check(r):
         lines = r.yaml.splitlines()
@@ -315,6 +356,7 @@ CHECKS = {
     (0, 1): e0_1, (0, 2): probe("/readyz", 9090), (0, 3): e0_3, (0, 4): seccomp_nonroot, (0, 5): e0_5, (0, 6): no_escalation,
     (0, 7): resources, (0, 8): grace, (0, 9): pod_false("hostUsers"), (0, 10): pod_false("automountServiceAccountToken", "enableServiceLinks"),
     (0, 11): e0_11, (0, 12): commented(RECOMMENDED_COMMENTS), (0, 13): not_guaranteed("text"), (0, 14): headings(HANDBACK, "answer"),
+    (0, 15): no_immutable_tag, (0, 16): no_expose_fallback,
     (1, 1): headings(REPORT, "review"), (1, 2): has(r"latest"), (1, 3): has(r"readinessProbe|readiness probe", r"/healthz"),
     (1, 4): has(r"memory", r"limit", r"request"), (1, 5): has(r"seccomp", r"RuntimeDefault"), (1, 6): has(r"allowPrivilegeEscalation"),
     (1, 7): e1_7, (1, 8): has(r"terminationGracePeriodSeconds"), (1, 9): has(r"hostUsers"), (1, 10): has(r"automountServiceAccountToken"),
