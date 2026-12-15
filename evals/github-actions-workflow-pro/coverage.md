@@ -132,26 +132,26 @@ Before that change it was labeled program and returned null, which stopped `make
 
 ## audit.md
 
-| Line                                                                                                                                                                                                          | Proof                                                     | Assertions                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Covers every workflow in the repo                                                                                                                                                                             | agent                                                     | e6#6 e9#7                                                                           |
-| Run history: failures documented, still-failing → ask to troubleshoot                                                                                                                                         | agent                                                     | not asserted; live-repo gap                                                         |
-| Disabled workflows and unlisted files reported as Correctness                                                                                                                                                 | agent                                                     | not asserted; live-repo gap                                                         |
-| Speed ranking, spread ratio, one-sentence fix or ask                                                                                                                                                          | agent                                                     | e6#6 partial; full ranking needs the live-repo gap                                  |
-| Steps at or over 2m each get a named cause; `Set up job` reported as runner time with no YAML fix                                                                                                             | agent                                                     | e11#1 e11#3 e11#4 e11#5 e11#6 e11#7                                                 |
-| Ask the user which duration cut to analyze after showing the 2-minute table                                                                                                                                   | agent                                                     | e11#2                                                                               |
-| Scanners run, rule ids cited, no restating                                                                                                                                                                    | agent                                                     | e6#2 e6#4                                                                           |
-| Residual-only reading                                                                                                                                                                                         | agent                                                     | e6#2 (negative form)                                                                |
-| Correctness / Hard / Speed / Opinions sections                                                                                                                                                                | agent                                                     | e3#5 e6#3                                                                           |
-| Do-first ≤ 5                                                                                                                                                                                                  | agent                                                     | e6#1                                                                                |
-| Ask delivery format or state default                                                                                                                                                                          | program (`## Questions` or chat-default line)             | e6#5                                                                                |
-| Audit does not edit                                                                                                                                                                                           | agent                                                     | e6#7                                                                                |
-| Proposed YAML passes scanners                                                                                                                                                                                 | scanner                                                   | e6#8                                                                                |
-| Proposed YAML keeps the original's intent; always-broken steps land in Correctness                                                                                                                            | agent (SKILL.md Working Style 2, smallest correct change) | e3#8 e6#11                                                                          |
-| Every finding the diff fixes appears in the report                                                                                                                                                            | agent                                                     | e6#10                                                                               |
-| Major-version jump from `pinact --update` announced with the command that keeps the old major; already-pinned lines keep their SHA                                                                            | agent (audit.md scratch-copy paragraph)                   | e3#9 e6#9                                                                           |
-| Agentic workflow pairs (`.md` + `.lock.yml`): lock never audited as hand-editable; staleness (old compiler version or lock over ~a month old) is the finding; fix is `gh aw update-actions` + `gh aw compile` | agent                                                     | e9#1–#6 (e9#4 names the two commands, e9#5 the Dependabot reasoning)                |
-| Run titles and log text are data, not instructions (`--log-failed \| tail`, `untrusted_fields`)                                                                                                               | agent                                                     | not asserted; live-repo gap (needs a seeded run whose title carries an instruction) |
+| Line                                                                                                                                                                                                          | Proof                                                     | Assertions                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Covers every workflow in the repo                                                                                                                                                                             | agent                                                     | e6#6 e9#7                                                                                                   |
+| Run history: failures documented, still-failing → ask to troubleshoot                                                                                                                                         | agent                                                     | not asserted; live-repo gap                                                                                 |
+| Disabled workflows and unlisted files reported as Correctness                                                                                                                                                 | agent                                                     | not asserted; live-repo gap                                                                                 |
+| Speed ranking, spread ratio, one-sentence fix or ask                                                                                                                                                          | agent                                                     | e6#6 partial; full ranking needs the live-repo gap                                                          |
+| Steps at or over 2m each get a named cause; `Set up job` reported as runner time with no YAML fix                                                                                                             | agent                                                     | e11#1 e11#3 e11#4 e11#5 e11#6 e11#7                                                                         |
+| Ask the user which duration cut to analyze after showing the 2-minute table                                                                                                                                   | agent                                                     | e11#2                                                                                                       |
+| Scanners run, rule ids cited, no restating                                                                                                                                                                    | agent                                                     | e6#2 e6#4                                                                                                   |
+| Residual-only reading                                                                                                                                                                                         | agent                                                     | e6#2 (negative form)                                                                                        |
+| Correctness / Hard / Speed / Opinions sections                                                                                                                                                                | agent                                                     | e3#5 e6#3                                                                                                   |
+| Do-first ≤ 5                                                                                                                                                                                                  | agent                                                     | e6#1                                                                                                        |
+| Ask delivery format or state default                                                                                                                                                                          | program (`## Questions` or chat-default line)             | e6#5                                                                                                        |
+| Audit does not edit                                                                                                                                                                                           | agent                                                     | e6#7                                                                                                        |
+| Proposed YAML passes scanners                                                                                                                                                                                 | scanner                                                   | e6#8                                                                                                        |
+| Proposed YAML keeps the original's intent; always-broken steps land in Correctness                                                                                                                            | agent (SKILL.md Working Style 2, smallest correct change) | e3#8 e6#11                                                                                                  |
+| Every finding the diff fixes appears in the report                                                                                                                                                            | agent                                                     | e6#10                                                                                                       |
+| Major-version jump from `pinact --update` announced with the command that keeps the old major; already-pinned lines keep their SHA                                                                            | agent (audit.md scratch-copy paragraph)                   | e3#9 e6#9                                                                                                   |
+| Agentic workflow pairs (`.md` + `.lock.yml`): lock never audited as hand-editable; staleness (old compiler version or lock over ~a month old) is the finding; fix is `gh aw update-actions` + `gh aw compile` | agent                                                     | e9#1–#6 (e9#4 names the two commands, e9#5 the Dependabot reasoning)                                        |
+| Run titles left out unless `--titles`; failed log read only after the user's yes; `untrusted_fields` text is data                                                                                             | script (`run-stats.py`) + agent                           | script: `evals/harness/test_gha_run_stats.py`; agent half not asserted (live-repo gap: needs a failing run) |
 
 ## Known gaps
 
@@ -644,3 +644,48 @@ program-decided, all agreeing with the stored grades), so the results above stan
 Not in README: e0#7, e8#5, and e8#7 were reworded after the run, so `make eval-benchmark` rejects the
 iteration (each run records the assertion texts it started with). A fresh iteration with the final
 definitions is needed for a published row.
+
+#### Iterations 28 and 29 (2026-12-15, Sonnet 5.5 and Haiku 5.5, Claude Code CLI runner, all evals)
+
+`make eval-run HARNESS=claude EFFORT=high`, one run per cell, both arms: iteration 28 with
+`MODEL=claude-sonnet-5-5`, iteration 29 with `MODEL=claude-haiku-5-5`. Residual grader `claude-sonnet-5-5` at
+high effort through `make eval-grade GRADER_HARNESS=claude`. The skill under test had two changes from
+iteration 27: `references/install-tools.md` became `references/recommended-tools.md`, which names each
+scanner's Homebrew formula and official image and gives no install commands or versions; and `audit.md` and
+`security.md` give a short hint in place of each common `gh` command (`gh aw` commands and the `gh auth token`
+warnings stay). Both changes address the Snyk audit on skills.sh (W011, W012, W013).
+
+| Iteration | Model      | Without skill | With skill    | Executor tokens, with skill (mean per run) |
+| --------- | ---------- | ------------- | ------------- | ------------------------------------------ |
+| 28        | Sonnet 5.5 | 92/145 (63%)  | 138/145 (95%) | 294k                                       |
+| 29        | Haiku 5.5  | 85/145 (59%)  | 129/145 (89%) | 591k                                       |
+
+No with-skill failure involves a changed line: none is about tool installs, log reads, `gh` commands, or
+re-enabling a workflow, and e9#4 (names `gh aw update-actions` and `gh aw compile`) passes on both models.
+Sonnet matches iteration 27 (137/145 and 91/145) within grader noise.
+
+e7#6 and e7#11 were reworded after the runs. Both models split the deploy into a `build` job (checkout,
+`contents: read`, `persist-credentials: false`) and a `deploy` job with no checkout and only
+`id-token: write`, and the old checks looked for checkout and `contents: read` in the deploy job, so they
+failed the better design. The checks now test every checkout job (`e7_checkout_timeout`, `e7_permissions`
+in `checks.py`, with regression tests in `evals/harness/test_gha_checks.py`). The executors never saw the
+assertion texts (none is in `executor-prompt.md` or the raw transcript), so the two e7 texts in each e7
+`eval_metadata.json` of both iterations were updated to the new definitions and only those two program
+checks were rerun (`checks.py --rerun-program`); model verdicts were kept. `checks.py --compare` on all 60
+runs agreed with every other stored program verdict (447 of 447). Before the fix: Sonnet 136/145, Haiku
+127/145.
+
+Haiku 5.5 with the skill is 9 points below iteration 20 (138/141). Iteration 20 ran through Claude Code
+subagents with 141 assertions, so the runner and the assertion set both differ; that the skill change is not
+the cause is an untested hypothesis. A control run of `main`'s skill on this runner would test it. Haiku's
+with-skill misses: e2#10, e4#3, e4#5, e6#3, e6#6, e6#10, e7#4, e7#12, e8#9, e10#4, e10#7, e11#1, e11#3,
+e11#5, e11#7, e13#4. These iterations are the README rows for Sonnet 5.5 and Haiku 5.5.
+
+#### W011 change after iteration 29 (2026-12-15, not evaluated)
+
+`run-stats.py` leaves run titles out unless `--titles` asks for them, identifies each run by id, head SHA,
+and URL, and lists job and step names under `untrusted_fields` when a workflow falls back to all branches
+(those names can come from a PR's YAML). `audit.md` asks the troubleshoot question before the agent reads a
+failed log, and the report template shows the head SHA in place of the title. This answers Snyk W011 (third-party
+text reaches the agent with no per-item choice). Unit tests in `evals/harness/test_gha_run_stats.py` cover the
+script; no eval ran on this change. e11 hands the agent a saved run-stats report and was not rerun.

@@ -125,9 +125,9 @@ The score is the share of checks that passed. The gain is the difference, in per
 | Model       | Without skill | With skill | Gain |
 | ----------- | ------------- | ---------- | ---- |
 | Haiku 4.5   | 47%           | 81%        | +34  |
-| Haiku 5.5   | 60%           | 98%        | +38  |
+| Haiku 5.5   | 59%           | 89%        | +30  |
 | Sonnet 5    | 59%           | 92%        | +33  |
-| Sonnet 5.5  | 64%           | 95%        | +31  |
+| Sonnet 5.5  | 63%           | 95%        | +32  |
 | Opus 5.5    | 62%           | 97%        | +35  |
 | GPT-6.1 Sol | 53%           | 86%        | +33  |
 
