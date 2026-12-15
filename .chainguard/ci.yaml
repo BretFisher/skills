@@ -1,0 +1,9 @@
+# Chainguard Checks. No `network` key, so the check VM has no outbound access.
+version: 1
+environment:
+  packages: [python-3.13, git, make, yq]
+checks:
+  eval-test:
+    description: Eval harness and checker regression tests. No model calls.
+    cmd: make eval-test
+    timeout: 5m

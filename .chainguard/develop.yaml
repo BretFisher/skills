@@ -1,0 +1,5 @@
+# Chainguard Workspaces sessions only. Checks runs nothing from this file.
+# The packages of ci.yaml, plus Claude Code.
+version: 1
+environment:
+  packages: [python-3.13, git, make, yq, claude]
