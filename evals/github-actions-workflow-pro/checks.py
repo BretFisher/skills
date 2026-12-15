@@ -128,6 +128,27 @@ def step_uses(step, name):
     return name in str(step.get("uses", ""))
 
 
+def checkout_jobs(wf):
+    """The jobs that run actions/checkout, by name. A build/deploy split puts checkout in the build job only."""
+    return {n: j for n, j in jobs(wf).items() if any(step_uses(s, "checkout") for s in steps(j))}
+
+
+def e7_checkout_timeout(wf, deploy):
+    """e7#6: every checkout drops the token, and each job that checks out or deploys has a timeout."""
+    co = checkout_jobs(wf)
+    keeps = [n for n, j in co.items() for s in steps(j) if step_uses(s, "checkout") and (s.get("with") or {}).get("persist-credentials") is not False]
+    untimed = [n for n, j in co.items() if "timeout-minutes" not in j] + ([] if "timeout-minutes" in deploy else ["deploy"])
+    return bool(co) and not keeps and not untimed, f"checkout jobs={sorted(co)} persist-credentials not false={keeps} no timeout={untimed}"
+
+
+def e7_permissions(wf, deploy):
+    """e7#11: top-level {}, id-token: write on the job that assumes the role, contents: read on every checkout job."""
+    perms = lambda j: j.get("permissions") or {}
+    unread = [n for n, j in checkout_jobs(wf).items() if perms(j).get("contents") != "read"]
+    ok = wf.get("permissions") == {} and perms(deploy).get("id-token") == "write" and not unread
+    return ok, f"top={wf.get('permissions')} deploy={deploy.get('permissions')} checkout jobs without contents: read={unread}"
+
+
 def perms_ok(wf, top_empty_required=False):
     """permissions: {} (or read-only) at top, no write-all anywhere, every job has permissions."""
     top = wf.get("permissions", "MISSING")
@@ -744,12 +765,12 @@ def checks_for(run):
             (3, "model", None),
             (4, "program", lambda: ("environment" in deploy and all("secrets." not in json.dumps(j) for jn, j in jobs(wf).items() if j is not deploy), f"environment={deploy.get('environment')}")),
             (5, "program", pipefail),
-            (6, "program", lambda: (any(step_uses(s, "checkout") and (s.get("with") or {}).get("persist-credentials") is False for s in steps(deploy)) and "timeout-minutes" in deploy, "persist-credentials false + timeout")),
+            (6, "program", lambda: e7_checkout_timeout(wf, deploy)),
             (7, "program", lambda: asks_which_bot(run)),
             (8, "program", lambda: placeholders_listed(run, read(f"{FIX}/deploy-static-keys.yml"), deploy)),
             (9, "program", S),
             (10, "program", order),
-            (11, "program", lambda: (wf.get("permissions") == {} and (deploy.get("permissions") or {}).get("contents") == "read" and (deploy.get("permissions") or {}).get("id-token") == "write", f"top={wf.get('permissions')} deploy={deploy.get('permissions')}")),
+            (11, "program", lambda: e7_permissions(wf, deploy)),
             (12, "split", hard_perms),
             (13, TK, T),
         ]

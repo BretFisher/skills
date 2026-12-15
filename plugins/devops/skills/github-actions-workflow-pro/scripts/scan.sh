@@ -20,7 +20,7 @@
 # its own "offline mode" warning; pinact will fail on API calls and say so.
 #
 # Exit codes: the tool's own. 2 = bad arguments, 5 = tool not installed (the message names the
-# brew formula where Homebrew exists, otherwise references/install-tools.md).
+# brew formula where Homebrew exists, otherwise references/recommended-tools.md).
 set -euo pipefail
 set +x  # never trace inside this script, even if the caller exported SHELLOPTS
 
@@ -32,14 +32,14 @@ case "$tool" in
 esac
 shift
 
-# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the per-OS table.
+# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the suggestions in recommended-tools.md.
 install_hint() {
   local formula="$1"
   [ "$formula" = gasa ] && formula="bretfisher/tap/gasa"
   if command -v brew >/dev/null 2>&1; then
     echo "brew install $formula"
   else
-    echo "install commands for this OS: references/install-tools.md"
+    echo "install suggestions: references/recommended-tools.md"
   fi
 }
 

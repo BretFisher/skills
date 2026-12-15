@@ -14,7 +14,7 @@
 # Output: each tool's findings under a "== <tool>" header and a per-tool "clean" or "findings" line,
 # then one summary line: "validate: clean" or "validate: N tool(s) reported findings".
 # A tool that is not installed prints "<tool>: absent (<hint>)" and does not fail the run; the hint is
-# the brew formula where Homebrew exists, otherwise references/install-tools.md. The caller reports it by name.
+# the brew formula where Homebrew exists, otherwise references/recommended-tools.md. The caller reports it by name.
 #
 # Exit codes: 0 clean, 1 at least one tool reported findings, 2 bad arguments.
 set -euo pipefail
@@ -40,14 +40,14 @@ done
 fail=0
 absent=()
 
-# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the per-OS table.
+# Homebrew covers macOS and any Linux or WSL that has it; every other system gets the suggestions in recommended-tools.md.
 install_hint() {
   local formula="$1"
   [ "$formula" = gasa ] && formula="bretfisher/tap/gasa"
   if command -v brew >/dev/null 2>&1; then
     echo "brew install $formula"
   else
-    echo "install commands for this OS: references/install-tools.md"
+    echo "install suggestions: references/recommended-tools.md"
   fi
 }
 

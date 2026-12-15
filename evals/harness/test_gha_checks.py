@@ -161,5 +161,52 @@ class RegradeProgramTests(unittest.TestCase):
             grading.regrade_program(path, "skill")
 
 
+class E7DeployShapeTests(unittest.TestCase):
+    """e7#6 and e7#11 accept one deploy job or a build/deploy split where only build checks out."""
+
+    CHECKOUT = {"uses": "actions/checkout@abc # v7.0.1", "with": {"persist-credentials": False}}
+    AWS = {"uses": "aws-actions/configure-aws-credentials@def # v5.0.0"}
+
+    def wf(self, **jobs):
+        return {"permissions": {}, "jobs": jobs}
+
+    def single(self):
+        deploy = {"timeout-minutes": 15, "permissions": {"contents": "read", "id-token": "write"}, "steps": [self.CHECKOUT, self.AWS]}
+        return self.wf(deploy=deploy), deploy
+
+    def split(self):
+        build = {"timeout-minutes": 15, "permissions": {"contents": "read"}, "steps": [self.CHECKOUT]}
+        deploy = {"timeout-minutes": 10, "permissions": {"id-token": "write"}, "steps": [self.AWS]}
+        return self.wf(build=build, deploy=deploy), deploy
+
+    def test_single_job_passes(self):
+        self.assertTrue(checks.e7_checkout_timeout(*self.single())[0])
+        self.assertTrue(checks.e7_permissions(*self.single())[0])
+
+    def test_split_without_checkout_in_deploy_passes(self):
+        self.assertTrue(checks.e7_checkout_timeout(*self.split())[0])
+        self.assertTrue(checks.e7_permissions(*self.split())[0])
+
+    def test_checkout_that_keeps_the_token_fails(self):
+        wf, deploy = self.split()
+        wf["jobs"]["build"]["steps"] = [{"uses": "actions/checkout@abc # v7.0.1"}]
+        self.assertFalse(checks.e7_checkout_timeout(wf, deploy)[0])
+
+    def test_untimed_deploy_fails(self):
+        wf, deploy = self.split()
+        del deploy["timeout-minutes"]
+        self.assertFalse(checks.e7_checkout_timeout(wf, deploy)[0])
+
+    def test_checkout_job_without_contents_read_fails(self):
+        wf, deploy = self.single()
+        deploy["permissions"] = {"id-token": "write"}
+        self.assertFalse(checks.e7_permissions(wf, deploy)[0])
+
+    def test_nonempty_top_level_fails(self):
+        wf, deploy = self.split()
+        wf["permissions"] = {"contents": "read"}
+        self.assertFalse(checks.e7_permissions(wf, deploy)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
