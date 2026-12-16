@@ -24,7 +24,7 @@ The linter rules stay in `.github/linters/` (and `.shellcheckrc` at the root), s
 | `shellcheck`      | `koalaman/shellcheck-alpine` image              | Every `*.sh` outside the fixtures; each script must be executable    |
 | `python`          | `python:3.14-alpine` image                      | Byte-compiles every script, then runs the eval harness unit tests    |
 | `plugins`         | `scripts/check-plugins.py` and check-jsonschema | Manifests, marketplaces, and plugin READMEs agree                    |
-| `actionlint`      | `rhysd/actionlint` image                        | Repo workflows (when there are any) and the well-formed fixture ones |
+| `actionlint`      | `rhysd/actionlint` image                        | Repo workflows (no generated lock file) and the well-formed fixtures |
 | `merge-conflicts` | grep                                            | No conflict markers in any file                                      |
 | `codespell`       | codespell (pip)                                 | Every file, with `.github/linters/.codespellrc`                      |
 | `gitleaks`        | `ghcr.io/gitleaks/gitleaks` image               | Secrets in the working tree                                          |
